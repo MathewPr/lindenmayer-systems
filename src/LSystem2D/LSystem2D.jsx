@@ -1,7 +1,16 @@
 import React, { useState } from "react";
 import { drawLSystem } from "./drawLSystem";
+import "./LindenmayerSystem.css";
+
+const lSystemCache = new Map();
 
 const generateLSystem = (axiom, rules, iterations) => {
+    const cacheKey = `${axiom}_${rules}_${iterations}`;
+
+    if (lSystemCache.has(cacheKey)) {
+        return lSystemCache.get(cacheKey);
+    }
+
     let current = axiom;
     const ruleMap = Object.fromEntries(
         rules.split(";").map((rule) => {
@@ -17,8 +26,10 @@ const generateLSystem = (axiom, rules, iterations) => {
             .join("");
     }
 
+    lSystemCache.set(cacheKey, current);
     return current;
 };
+
 
 export const LindenmayerSystem = () => {
     const [tab, setTab] = useState("trees");

@@ -1,0 +1,73 @@
+.l-system-3d-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 900px;
+    margin: 20px auto;
+}
+
+.l-system-3d-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 15px;
+}
+
+.l-system-3d-controls label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: #333;
+}
+
+.l-system-3d-controls input,
+.l-system-3d-controls select {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.l-system-3d-rules {
+    width: 100%;
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.l-system-3d-rules textarea {
+    height: 80px;
+    resize: none;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    width: 100%;
+}
+
+.l-system-3d-canvas {
+    border: 2px solid #333;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.l-system-3d-info {
+    font-size: 14px;
+    color: #555;
+    margin-top: 10px;
+}
