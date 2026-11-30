@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# Lindenmayer Systems Visualizer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interactive **2D and 3D Lindenmayer Systems (L-Systems)** generator and fractal visualizer built with React, Three.js, and D3.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-0f172a?style=flat-square&logo=react&logoColor=61dafb)
+![Three.js](https://img.shields.io/badge/Three.js-R3F-0f172a?style=flat-square&logo=threedotjs&logoColor=ffffff)
+![D3.js](https://img.shields.io/badge/D3.js-7-0f172a?style=flat-square&logo=d3dotjs&logoColor=f9a03c)
+![Zustand](https://img.shields.io/badge/Zustand-5-0f172a?style=flat-square)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This web application explores formal rewriting grammars (**L-systems**) through real-time graphical interpretation in both 2D and 3D space. Users can switch between two dedicated views via client-side routing:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **2D L-System (`/2d`)** — planar turtle-graphics renderer powered by **D3.js**, suitable for classical fractals, Koch curves, and botanical branching structures.
+- **3D L-System (`/3d`)** — spatial WebGL turtle interpreter built with **Three.js**, `@react-three/fiber`, and `@react-three/drei` for interactive 3D procedural geometry.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project Structure
 
-### `npm run build`
+```text
+lindenmayer-systems/
+├── public/
+└── src/
+    ├── App/
+    │   ├── App.js                 # Router and navigation between 2D and 3D modes
+    │   └── App.css
+    ├── LSystem2D/
+    │   ├── LSystem2D.jsx          # 2D L-system controls and viewport
+    │   ├── drawLSystem.js         # D3-based 2D turtle renderer
+    │   └── LindenmayerSystem.css
+    └── LSystem3D/
+        ├── LSystem3D.jsx          # 3D React Three Fiber canvas and controls
+        ├── interpretLSystem3D.jsx # 3D turtle state interpreter and geometry builder
+        └── LSystem3D.css
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Layer | Technologies |
+|---|---|
+| UI & Routing | React 18, React Router 7 |
+| 3D Rendering | Three.js, `@react-three/fiber`, `@react-three/drei` |
+| 2D Rendering | D3.js |
+| State Management | Zustand |
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Getting Started
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Prerequisites
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Node.js 18+ and npm (or Yarn)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Run Locally
 
-## Learn More
+```bash
+git clone https://github.com/MathewPr/lindenmayer-systems.git
+cd lindenmayer-systems
+npm install
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Open [http://localhost:3000](http://localhost:3000) in your browser and choose **2D L-System** or **3D L-System**.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Production Build
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm run build
+```
